@@ -1,7 +1,5 @@
 class TeamSeason:
     
-    diff = 0
-    
     def __init__(
         self,
         team_name,
@@ -22,12 +20,10 @@ class TeamSeason:
         self.win_percentage = win_percentage
         self.goals_for = goals_for
         self.goals_against = goals_against
-        
-        self.diff = self.get_win_differential(wins, losses)
     
     
-    def get_win_differential(self, num_of_wins, num_of_losses):
-        return num_of_wins - num_of_losses
+    def get_goal_differential(self, goals_for, goals_against):
+        return goals_for - goals_against
     
     
     def find_winning_record(self, wins, losses):
@@ -47,6 +43,6 @@ class TeamSeason:
             "Win Percentage": self.win_percentage,
             "Goals For": self.goals_for,
             "Goals Against": self.goals_against,
-            "Win Differential": self.diff,
+            "Goal Differential": self.get_goal_differential(self.goals_for, self.goals_against),
             "Winning Record": self.find_winning_record(self.wins, self.losses)
         }

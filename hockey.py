@@ -75,6 +75,6 @@ teams_df = pd.DataFrame(team_data)
 
 # Save all team seasons to a CSV file.
 teams_df.to_csv(
-    "teams.csv",
+    "hockey_team_statistics.csv",
     index=False
 )
